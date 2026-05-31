@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del Ticket - Lagoon Company Support</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="theme-lagoon">
+    <header class="sub-header">
+        <nav class="navbar container">
+            <a href="/" class="brand">
+                <span class="brand__logo-slot">
+                    <img src="/img/logo.png" alt="Lagoon Company" class="brand__logo">
+                </span>
+
+                <span class="brand__text">
+                    <strong>Lagoon Company</strong>
+                    <small>Soporte al Cliente</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navMenu">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/tickets/create">Crear Ticket</a></li>
+                <li><a href="/tickets" class="is-active">Soporte Activo</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="container detail-layout">
+            <div class="page-top">
+                <div>
+                    <p class="eyebrow">Ticket #<%= ticket.id %></p>
+
+                    <h1><%= ticket.titulo %></h1>
+
+                    <p class="page-top__text">
+                        Caso abierto por <strong><%= ticket.nombre_solicitante %></strong>.
+                    </p>
+                </div>
+
+                <a href="/tickets" class="btn btn--ghost">
+                    Volver
+                </a>
+            </div>
+
+            <div class="detail-grid">
+                <article class="glass-panel">
+                    <h2>Información del Cliente</h2>
+
+                    <div class="info-list">
+                        <div class="info-row">
+                            <span>Solicitante</span>
+                            <strong><%= ticket.nombre_solicitante %></strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Correo</span>
+                            <strong><%= ticket.correo_solicitante %></strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Fecha</span>
+                            <strong><%= new Date(ticket.fecha_creacion).toLocaleString('es-MX') %></strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-panel">
+                    <h2>Estado del Caso</h2>
+
+                    <div class="info-list">
+                        <div class="info-row">
+                            <span>Prioridad</span>
+
+                            <strong>
+                                <span class="status-pill status-pill--priority-<%= ticket.prioridad %>">
+                                    <%= ticket.prioridad %>
+                                </span>
+                            </strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Estado</span>
+
+                            <strong>
+                                <span class="status-pill status-pill--state-<%= ticket.estado %>">
+                                    <%= ticket.estado.replace('_', ' ') %>
+                                </span>
+                            </strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Actualización</span>
+                            <strong><%= new Date(ticket.fecha_actualizacion).toLocaleString('es-MX') %></strong>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <article class="glass-panel detail-block">
+                <h2>Descripción</h2>
+
+                <p class="description-copy">
+                    <%= ticket.descripcion %>
+                </p>
+            </article>
+
+            <article class="glass-panel detail-block">
+                <h2>Evidencia Adjunta</h2>
+
+                <% if (!archivos || archivos.length === 0) { %>
+                    <p class="description-copy">
+                        Este ticket no tiene archivos adjuntos.
+                    </p>
+                <% } else { %>
+                    <div class="info-list">
+                        <% archivos.forEach((archivo) => { %>
+                            <div class="info-row">
+                                <span><%= archivo.nombre_original %></span>
+
+                                <strong>
+                                    <a href="<%= archivo.ruta %>" target="_blank" class="text-link">
+                                        Ver Archivo
+                                    </a>
+                                </strong>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } %>
+            </article>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

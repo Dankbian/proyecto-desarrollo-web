@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Soporte Activo - Lagoon Company Support</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="theme-lagoon">
+    <header class="sub-header">
+        <nav class="navbar container">
+            <a href="/" class="brand">
+                <span class="brand__logo-slot">
+                    <img src="/img/logo.png" alt="Lagoon Company" class="brand__logo">
+                </span>
+
+                <span class="brand__text">
+                    <strong>Lagoon Company</strong>
+                    <small>Soporte al Cliente</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navMenu">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/tickets/create">Crear Ticket</a></li>
+                <li><a href="/tickets" class="is-active">Soporte Activo</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <div class="page-top">
+                <div>
+                    <p class="eyebrow">Cliente • Consulta</p>
+
+                    <h1>Tickets Activos</h1>
+
+                    <p class="page-top__text">
+                        Aquí están las solicitudes registradas. 
+                    </p>
+                </div>
+
+                <a href="/tickets/create" class="btn btn--primary">
+                    Nuevo Ticket
+                </a>
+            </div>
+
+            <section class="glass-panel">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            id="ticketSearch"
+                            placeholder="Buscar por solicitante, asunto o estado"
+                        >
+                    </div>
+
+                    <button type="button" class="btn btn--ghost btn--small" id="reloadTicketsBtn">
+                        Recargar Lista
+                    </button>
+                </div>
+
+                <% if (!tickets || tickets.length === 0) { %>
+                    <div class="empty-state">
+                        <h2>No Hay Tickets Registrados</h2>
+
+                        <p>
+                            Todavía no hay nada.
+                        </p>
+                    </div>
+                <% } else { %>
+                    <div class="table-wrap">
+                        <table class="support-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Solicitante</th>
+                                    <th>Asunto</th>
+                                    <th>Prioridad</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                    <th>Detalle</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ticketTableBody">
+                                <% tickets.forEach((ticket) => { %>
+                                    <tr data-ticket-row>
+                                        <td>#<%= ticket.id %></td>
+
+                                        <td><%= ticket.nombre_solicitante %></td>
+
+                                        <td><%= ticket.titulo %></td>
+
+                                        <td>
+                                            <span class="status-pill status-pill--priority-<%= ticket.prioridad %>">
+                                                <%= ticket.prioridad %>
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span class="status-pill status-pill--state-<%= ticket.estado %>">
+                                                <%= ticket.estado.replace('_', ' ') %>
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <%= new Date(ticket.fecha_creacion).toLocaleDateString('es-MX') %>
+                                        </td>
+
+                                        <td>
+                                            <a href="/tickets/<%= ticket.id %>" class="text-link">
+                                                Abrir
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } %>
+
+                <p class="inline-note" id="ticketReloadMessage"></p>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

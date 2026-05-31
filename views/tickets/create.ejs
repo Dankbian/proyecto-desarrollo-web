@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear Ticket - Lagoon Company Support</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="theme-lagoon">
+    <header class="sub-header">
+        <nav class="navbar container">
+            <a href="/" class="brand">
+                <span class="brand__logo-slot">
+                    <img src="/img/logo.png" alt="Lagoon Company" class="brand__logo">
+                </span>
+
+                <span class="brand__text">
+                    <strong>Lagoon Company</strong>
+                    <small>Soporte al Cliente</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navMenu">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/tickets/create" class="is-active">Crear Ticket</a></li>
+                <li><a href="/tickets">Soporte Activo</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="container form-layout">
+            <div class="form-side">
+                <p class="eyebrow">Cliente • Nuevo Ticket</p>
+
+                <h1>Registra tu solicitud a continuacion.</h1>
+
+                <p>
+                    Escribe el problema en detalle a continuacion. Si tienes evidencia, adjúntala.
+                </p>
+
+                <div class="info-stack">
+                    <div class="info-chip">
+                        <span>Cliente</span>
+                        <strong>Registro rápido</strong>
+                    </div>
+
+                    <div class="info-chip">
+                        <span>Adjuntos</span>
+                        <strong>PNG, JPG, JPEG, PDF, DOC o DOCX</strong>
+                    </div>
+
+                    <div class="info-chip">
+                        <span>Prioridad</span>
+                        <strong>Baja, Media o Alta</strong>
+                    </div>
+                </div>
+            </div>
+
+            <section class="glass-panel">
+                <div class="panel-header">
+                    <p class="eyebrow">Formulario</p>
+
+                    <h2>Datos del Caso</h2>
+                </div>
+
+                <form
+                    action="/tickets/create"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    id="ticketForm"
+                    class="support-form"
+                    novalidate
+                >
+                    <div class="field">
+                        <label for="nombre_solicitante">Nombre del Solicitante</label>
+
+                        <input
+                            type="text"
+                            id="nombre_solicitante"
+                            name="nombre_solicitante"
+                            placeholder="Escribe tu nombre completo"
+                            maxlength="100"
+                            required
+                        >
+
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="correo_solicitante">Correo Electrónico</label>
+
+                        <input
+                            type="email"
+                            id="correo_solicitante"
+                            name="correo_solicitante"
+                            placeholder="cliente@correo.com"
+                            maxlength="120"
+                            required
+                        >
+
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="titulo">Asunto</label>
+
+                        <input
+                            type="text"
+                            id="titulo"
+                            name="titulo"
+                            placeholder="Resume el problema"
+                            maxlength="120"
+                            required
+                        >
+
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="prioridad">Prioridad</label>
+
+                        <select id="prioridad" name="prioridad" required>
+                            <option value="">Selecciona una prioridad</option>
+                            <option value="baja">Baja</option>
+                            <option value="media">Media</option>
+                            <option value="alta">Alta</option>
+                        </select>
+
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="field field--full">
+                        <label for="descripcion">Descripción</label>
+
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="7"
+                            maxlength="1000"
+                            placeholder="Explica qué pasó, cuándo pasó y qué necesitas"
+                            required
+                        ></textarea>
+
+                        <div class="field-meta">
+                            <small class="field-error"></small>
+                            <small id="descriptionCounter">0 / 1000</small>
+                        </div>
+                    </div>
+
+                    <div class="field field--full">
+                        <label for="archivo-evidencia">Archivo Adjunto</label>
+
+                        <label class="file-drop" for="archivo-evidencia" id="zona-arrastre" tabindex="0">
+                            <span class="file-drop__title">Selecciona o arrastra una evidencia</span>
+
+                            <span class="file-drop__subtitle">
+                                Permitido: PNG, JPG, JPEG, PDF, DOC o DOCX. Máximo 5 MB.
+                            </span>
+
+                            <span class="file-drop__name" id="archivo-seleccionado">
+                                Ningún archivo seleccionado
+                            </span>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="archivo-evidencia"
+                            name="archivo-evidencia"
+                            accept=".png,.jpg,.jpeg,.pdf,.doc,.docx"
+                            hidden
+                        >
+
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="form-actions field--full">
+                        <a href="/" class="btn btn--ghost">Volver</a>
+
+                        <button type="submit" class="btn btn--primary">
+                            Enviar Ticket
+                        </button>
+                    </div>
+
+                    <div class="form-alert field--full" id="formAlert" aria-live="polite"></div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

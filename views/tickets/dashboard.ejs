@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Lagoon Company Support</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="theme-lagoon">
+    <header class="sub-header">
+        <nav class="navbar container">
+            <a href="/" class="brand">
+                <span class="brand__logo-slot">
+                    <img src="/img/logo.png" alt="Lagoon Company" class="brand__logo">
+                </span>
+
+                <span class="brand__text">
+                    <strong>Lagoon Company</strong>
+                    <small>Soporte al Cliente</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navMenu">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/tickets/create">Crear Ticket</a></li>
+                <li><a href="/tickets">Soporte Activo</a></li>
+                <li><a href="/dashboard" class="is-active">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <div class="page-top">
+                <div>
+                    <p class="eyebrow">Panel General</p>
+
+                    <h1>Estado del Soporte</h1>
+
+                    <p class="page-top__text">
+                        Una vista rápida. 
+                    </p>
+                </div>
+
+                <button type="button" class="btn btn--ghost" id="refreshDashboardBtn">
+                    Refrescar Panel
+                </button>
+            </div>
+
+            <section class="dashboard-grid">
+                <article class="dashboard-card">
+                    <span class="dashboard-card__label">Tickets Totales</span>
+
+                    <h2 data-stat="total_tickets">
+                        <%= stats.total_tickets || 0 %>
+                    </h2>
+                </article>
+
+                <article class="dashboard-card">
+                    <span class="dashboard-card__label">Abiertos</span>
+
+                    <h2 data-stat="abiertos">
+                        <%= stats.abiertos || 0 %>
+                    </h2>
+                </article>
+
+                <article class="dashboard-card">
+                    <span class="dashboard-card__label">En Proceso</span>
+
+                    <h2 data-stat="en_proceso">
+                        <%= stats.en_proceso || 0 %>
+                    </h2>
+                </article>
+
+                <article class="dashboard-card">
+                    <span class="dashboard-card__label">Cerrados</span>
+
+                    <h2 data-stat="cerrados">
+                        <%= stats.cerrados || 0 %>
+                    </h2>
+                </article>
+            </section>
+
+            <section class="glass-panel dashboard-panel">
+                <div class="panel-header">
+                    <p class="eyebrow">Lectura Rápida</p>
+
+                    <h2>Pulso del Soporte</h2>
+                </div>
+
+                <div class="mini-bars">
+                    <div class="mini-bar">
+                        <span>Abiertos</span>
+
+                        <div class="mini-bar__track">
+                            <div
+                                class="mini-bar__fill mini-bar__fill--danger"
+                                data-bar="abiertos"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="mini-bar">
+                        <span>En Proceso</span>
+
+                        <div class="mini-bar__track">
+                            <div
+                                class="mini-bar__fill mini-bar__fill--warn"
+                                data-bar="en_proceso"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="mini-bar">
+                        <span>Cerrados</span>
+
+                        <div class="mini-bar__track">
+                            <div
+                                class="mini-bar__fill mini-bar__fill--ok"
+                                data-bar="cerrados"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="inline-note" id="dashboardMessage">
+                    Panel cargado. Puedes actualizarlo sin recargar toda la página.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
